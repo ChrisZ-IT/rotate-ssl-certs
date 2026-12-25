@@ -127,14 +127,8 @@
       run_once: true
       notify: Restart webgui
 
-    - debug:
-        msg: "{{ cert_results }}"
-      delegate_to: localhost
-      changed_when: cert_results.changed
-      run_once: true
-
   handlers:
-    - name: Restart webgui
+    - name: Restart webgui service
       ansible.builtin.uri:
         url: "https://{{ opnsense_hostname }}/api/core/service/restart/webgui"
         method: POST
