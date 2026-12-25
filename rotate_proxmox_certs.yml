@@ -57,8 +57,3 @@
             plugin: "{{ acme_plugin }}"
       register: cert_status
       when: cert_ep_date <= current_date
-
-    - name: Certificate renewal status
-      ansible.builtin.debug:
-        msg: "{{ cert_status }}"
-      when: cert_status is defined

@@ -123,13 +123,6 @@
           delegate_to: localhost
           run_once: true
 
-        - name: Debug testing
-          ansible.builtin.debug:
-            msg: "{{ uri_result.stdout }}"
-          run_once: true
-          delegate_to: localhost
-          when: uri_result is defined
-
         - name: Remove temp cert file
           ansible.builtin.file:
             path: "{{ playbook_dir }}/server.crt"
