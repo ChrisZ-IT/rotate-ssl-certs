@@ -101,7 +101,7 @@
         existing_cert.prv_payload != web_key
       delegate_to: localhost
       run_once: true
-      notify: Restart webgui
+      notify: Restart webgui service
 
     - name: Add SSL Cert if missing
       ansible.builtin.uri:
@@ -125,7 +125,7 @@
       changed_when: not existing_cert
       delegate_to: localhost
       run_once: true
-      notify: Restart webgui
+      notify: Restart webgui service
 
   handlers:
     - name: Restart webgui service
