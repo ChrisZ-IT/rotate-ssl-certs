@@ -78,7 +78,7 @@
         user: "{{ opnsense_key }}"
         password: "{{ opnsense_secret }}"
         force_basic_auth: true
-        validate_certs: true
+        validate_certs: false
         body_format: json
         body:
           cert:
